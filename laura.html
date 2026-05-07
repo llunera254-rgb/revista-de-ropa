@@ -1,0 +1,532 @@
+index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>CodeForge | Innovación en Desarrollo de Software</title>
+  <!-- Bootstrap 5 + Font Awesome + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Swiper JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0a0a0a;
+      overflow-x: hidden;
+      color: #e8e8ec;
+    }
+
+    /* Nueva paleta: Azul eléctrico + púrpura + neón */
+    :root {
+      --neon-blue: #00d4ff;
+      --neon-purple: #a855f7;
+      --neon-pink: #ff2d75;
+      --dark-bg: #05050a;
+      --card-glass: rgba(15, 15, 30, 0.7);
+      --glow-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00d4ff;
+      border-radius: 10px;
+    }
+
+    .slide {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 5rem 1rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 10%, #0c0c1a, #020208);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3, .tech-font {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .neon-glow-blue {
+      text-shadow: 0 0 10px #00d4ff, 0 0 25px #00d4ff;
+    }
+    .neon-glow-purple {
+      text-shadow: 0 0 10px #a855f7, 0 0 20px #a855f7;
+    }
+
+    .btn-cyber {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(168, 85, 247, 0.15));
+      border: 1.5px solid #00d4ff;
+      color: #00d4ff;
+      border-radius: 50px;
+      padding: 0.8rem 2.2rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-cyber:hover {
+      background: linear-gradient(135deg, #00d4ff, #a855f7);
+      color: #0a0a0a;
+      box-shadow: 0 0 25px #00d4ff;
+      transform: scale(1.03);
+      border-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      transition: all 0.4s ease;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    }
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: #a855f7;
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+
+    .code-block {
+      background: #0a0a14;
+      border-left: 4px solid #00d4ff;
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.9rem;
+    }
+
+    .floating {
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .icon-glow {
+      filter: drop-shadow(0 0 8px #00d4ff);
+    }
+
+    .skill-bar {
+      background: #1e1e2e;
+      border-radius: 20px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      background: linear-gradient(90deg, #00d4ff, #a855f7);
+      width: 0%;
+      height: 100%;
+      border-radius: 20px;
+      transition: width 1.2s ease;
+    }
+
+    .swiper-slide img, .swiper-slide video {
+      border-radius: 28px;
+      transition: transform 0.4s;
+    }
+    .swiper-slide:hover img {
+      transform: scale(1.02);
+    }
+
+    .video-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .stats-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00d4ff, #a855f7);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- =================== 9 DIAPOSITIVAS - TEMA: INNOVACIÓN EN SOFTWARE =================== -->
+
+<!-- SLIDE 1: PORTADA ÉPICA -->
+<section class="slide" id="slide1">
+  <video autoplay muted loop playsinline class="video-bg">
+    <source src="https://videos.pexels.com/video-files/3169014/3169014-uhd_2560_1440_30fps.mp4" type="video/mp4">
+  </video>
+  <div class="content text-center">
+    <div data-aos="fade-up" data-aos-duration="1200">
+      <span class="badge bg-primary bg-opacity-20 px-4 py-2 rounded-pill mb-3" style="background: rgba(0,212,255,0.2); color:#00d4ff;">CodeForge · 2026</span>
+      <h1 class="display-1 fw-bold neon-glow-blue" style="font-size: 5.5rem;">CODE<span style="color:#a855f7;">FORGE</span></h1>
+      <p class="lead fs-3 mt-3">Donde las ideas se convierten en <span class="fw-bold" style="color:#ff2d75;">software extraordinario</span></p>
+      <div class="mt-5">
+        <button class="btn btn-cyber me-3" id="exploreBtn"><i class="fas fa-code-branch me-2"></i>Iniciar viaje</button>
+        <button class="btn btn-outline-light rounded-pill px-4" id="demoFeatureBtn" style="border-color:#a855f7; color:#a855f7;"><i class="fas fa-rocket"></i> Demo</button>
+      </div>
+      <div class="mt-5 floating">
+        <i class="fas fa-chevron-down fs-3" style="color:#00d4ff;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: TIMELINE DE INNOVACIÓN TECNOLÓGICA -->
+<section class="slide" id="slide2">
+  <div class="content">
+    <h2 data-aos="fade-right" class="display-4 fw-bold mb-5"><i class="fas fa-diagram-project me-3" style="color:#00d4ff;"></i>Evolución Digital</h2>
+    <div class="row">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="timeline-item" style="border-left-color: #a855f7; padding-left: 1.5rem; margin-bottom: 2rem;">
+          <h4 style="color:#00d4ff;">⚡ 2022</h4>
+          <p>Nacimiento de CodeForge · primeros 5 proyectos open-source.</p>
+        </div>
+        <div class="timeline-item" style="border-left-color: #a855f7; padding-left: 1.5rem; margin-bottom: 2rem;">
+          <h4 style="color:#00d4ff;">🚀 2024</h4>
+          <p>Lanzamiento de plataforma de IA para automatización de código.</p>
+        </div>
+        <div class="timeline-item" style="border-left-color: #a855f7; padding-left: 1.5rem; margin-bottom: 2rem;">
+          <h4 style="color:#00d4ff;">🏆 2025</h4>
+          <p>Premio nacional a la innovación en desarrollo web.</p>
+        </div>
+        <div class="timeline-item" style="border-left-color: #a855f7; padding-left: 1.5rem; margin-bottom: 2rem;">
+          <h4 style="color:#00d4ff;">🔥 2026</h4>
+          <p>Alianza con laboratorios de computación cuántica.</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card p-4">
+          <img src="https://placehold.co/600x400/0F1123/00d4ff?text=HITO+TECNOLÓGICO&font=space" class="img-fluid rounded-4" alt="historia tech">
+          <p class="mt-3 small text-light-50">Hitos que redefinen la industria del software</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: IMPACTO + ESTADÍSTICAS ANIMADAS (barras) -->
+<section class="slide" id="slide3">
+  <div class="content">
+    <h2 data-aos="fade-down" class="text-center display-4 fw-bold mb-5">Métricas que inspiran</h2>
+    <div class="row g-5">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="glass-card p-4 text-center">
+          <i class="fas fa-code fa-3x mb-3" style="color:#00d4ff;"></i>
+          <h3>Líneas de código</h3>
+          <div class="skill-bar mb-2"><div class="skill-fill" id="skill1" style="width: 0%;"></div></div>
+          <p class="stats-number counter" data-target="185">0</p>
+          <p>millones+ producidas</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="glass-card p-4 text-center">
+          <i class="fas fa-users fa-3x mb-3" style="color:#a855f7;"></i>
+          <h3>Desarrolladores</h3>
+          <div class="skill-bar mb-2"><div class="skill-fill" id="skill2" style="width: 0%;"></div></div>
+          <p class="stats-number counter" data-target="12400">0</p>
+          <p>comunidad activa</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="glass-card p-4 text-center">
+          <i class="fas fa-globe fa-3x mb-3" style="color:#ff2d75;"></i>
+          <h3>Países</h3>
+          <div class="skill-bar mb-2"><div class="skill-fill" id="skill3" style="width: 0%;"></div></div>
+          <p class="stats-number counter" data-target="48">0</p>
+          <p>+ impacto global</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: TECNOLOGÍA DE PUNTA (frameworks + herramientas) -->
+<section class="slide" id="slide4">
+  <div class="content">
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="display-5 fw-bold">🛠️ Stack <span style="color:#a855f7;">Moderno</span></h2>
+        <p class="fs-5 mt-3">React, Node.js, Python, Go, y la potencia de Bootstrap 5 + Three.js. Creamos experiencias web ultrarrápidas con diseño responsivo y animaciones cinematográficas.</p>
+        <div class="d-flex gap-4 mt-4 flex-wrap">
+          <i class="fab fa-react fa-4x" style="color:#61dafb;"></i>
+          <i class="fab fa-node-js fa-4x" style="color:#8cc84b;"></i>
+          <i class="fab fa-python fa-4x" style="color:#ffd845;"></i>
+          <i class="fab fa-bootstrap fa-4x" style="color:#7952b3;"></i>
+        </div>
+        <div class="mt-4 code-block p-3 rounded-3">
+          <code style="color:#00d4ff;">// Innovación en cada línea</code>
+          <p class="mt-2 small">const future = await buildAmazingSoftware();</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card p-4 text-center">
+          <img src="https://placehold.co/500x400/0f1225/a855f7?text=DASHBOARD+DE+DESARROLLO&font=space" class="img-fluid rounded-4">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: NOTICIAS TECNOLÓGICAS 2025-2026 -->
+<section class="slide" id="slide5">
+  <div class="content">
+    <h2 class="text-center display-4 fw-bold mb-4" data-aos="fade-up">📡 Radar Tecnológico</h2>
+    <div class="swiper mySwiper" data-aos="fade-up">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="glass-card p-4">
+            <i class="fas fa-microchip fa-2x" style="color:#00d4ff;"></i>
+            <h4 class="mt-2">Nuevos procesadores cuánticos</h4>
+            <p>IBM y Google anuncian avances en computación cuántica para 2026, acelerando simulaciones de software.</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="glass-card p-4">
+            <i class="fas fa-brain fa-2x" style="color:#a855f7;"></i>
+            <h4>IA generativa en IDEs</h4>
+            <p>Copilot X revoluciona la forma de programar con sugerencias contextuales en tiempo real.</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="glass-card p-4">
+            <i class="fas fa-vr-cardboard fa-2x" style="color:#ff2d75;"></i>
+            <h4>Meta y desarrollo en Web3</h4>
+            <p>Nuevas herramientas descentralizadas potencian el ecosistema frontend.</p>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: GALERÍA INTERACTIVA PROYECTOS -->
+<section class="slide" id="slide6">
+  <div class="content">
+    <h2 class="text-center display-4 fw-bold mb-4" data-aos="fade-up">🎨 Showroom Visual</h2>
+    <div class="swiper gallerySwiper" data-aos="zoom-in">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="https://picsum.photos/id/0/800/500" class="img-fluid rounded-4" alt="interfaz"></div>
+        <div class="swiper-slide"><img src="https://picsum.photos/id/106/800/500" class="img-fluid rounded-4" alt="app"></div>
+        <div class="swiper-slide"><video autoplay muted loop playsinline class="w-100 rounded-4" src="https://videos.pexels.com/video-files/3169014/3169014-uhd_2560_1440_30fps.mp4"></video></div>
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: TESTIMONIOS DE DESARROLLADORES Y MENTORES -->
+<section class="slide" id="slide7">
+  <div class="content">
+    <h2 class="text-center display-4 fw-bold mb-4" data-aos="fade-up">💬 Comunidad CodeForge</h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="flip-left">
+        <div class="glass-card p-4 text-center">
+          <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: linear-gradient(135deg,#00d4ff,#a855f7);"><i class="fas fa-user-astronaut fa-3x"></i></div>
+          <p>"CodeForge transformó mi manera de aprender. La comunidad es increíblemente innovadora."</p>
+          <h5 class="text-info">- Laura G., Dev FullStack</h5>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="glass-card p-4 text-center">
+          <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: #1e1e2e;"><i class="fas fa-chalkboard-user fa-3x" style="color:#a855f7;"></i></div>
+          <p>"Los recursos y la calidad de los proyectos me han ayudado a escalar startups."</p>
+          <h5 class="text-info">- Carlos Méndez, CTO</h5>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="glass-card p-4 text-center">
+          <i class="fas fa-quote-right fa-2x mb-3" style="color:#ff2d75;"></i>
+          <p>"La fusión entre diseño y código aquí es espectacular. Referente en Latinoamérica."</p>
+          <h5 class="text-info">- Equipo Estudiantil</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: FUTURO + IA + ESCENARIOS BLENDER -->
+<section class="slide" id="slide8">
+  <div class="content">
+    <div class="row align-items-center">
+      <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+        <h2 class="display-5 fw-bold">🤖 IA y Mundos Virtuales</h2>
+        <p>Creación de escenarios 3D estilo Blender, asistentes de código predictivo y simulaciones avanzadas para entrenar modelos de ML. La próxima generación de desarrollo es inmersiva.</p>
+        <ul class="list-unstyled mt-3">
+          <li><i class="fas fa-cubes me-2" style="color:#00d4ff;"></i> Renderizado en tiempo real</li>
+          <li><i class="fas fa-microchip me-2" style="color:#a855f7;"></i> Edge computing + IA</li>
+          <li><i class="fas fa-vr-cardboard me-2" style="color:#ff2d75;"></i> Entornos colaborativos en RV</li>
+        </ul>
+      </div>
+      <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+        <div class="glass-card p-4">
+          <img src="https://placehold.co/600x400/11132f/00d4ff?text=ESCENARIO+3D+BLENDER+STYLE&font=space" class="img-fluid rounded-4">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: CIERRE ÉPICO -->
+<section class="slide" id="slide9">
+  <div class="content text-center" data-aos="zoom-in-up">
+    <h1 class="display-2 fw-bold neon-glow-purple">BUILD THE FUTURE</h1>
+    <p class="fs-2 mt-3">"El código es el nuevo lenguaje de la innovación"</p>
+    <div class="mt-5 d-flex justify-content-center gap-4">
+      <i class="fab fa-github fa-4x" style="color:#00d4ff;"></i>
+      <i class="fab fa-docker fa-4x" style="color:#a855f7;"></i>
+      <i class="fas fa-cloud-upload-alt fa-4x" style="color:#ff2d75;"></i>
+    </div>
+    <footer class="mt-5 small text-white-50">© 2026 CodeForge · Innovación Digital · Hecho con Bootstrap 5 y pasión por el código</footer>
+  </div>
+</section>
+
+<!-- Botón flotante música + efecto -->
+<button id="musicBtn" class="btn btn-cyber position-fixed bottom-0 end-0 m-4 rounded-circle" style="width: 55px; height: 55px; z-index: 1000; border-radius: 50%;"><i class="fas fa-headphones"></i></button>
+<audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" preload="auto"></audio>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  AOS.init({ duration: 800, once: false, mirror: true });
+
+  // Swipers
+  new Swiper('.mySwiper', {
+    slidesPerView: 1, spaceBetween: 20, pagination: { el: '.swiper-pagination', clickable: true },
+    breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+  });
+  new Swiper('.gallerySwiper', {
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, loop: true, autoplay: { delay: 3500 }
+  });
+
+  // CONTADORES + ANIMACIÓN BARRAS PROGRESIVAS
+  const counters = document.querySelectorAll('.counter');
+  const skillBars = [
+    { element: document.getElementById('skill1'), target: 85 },
+    { element: document.getElementById('skill2'), target: 92 },
+    { element: document.getElementById('skill3'), target: 78 }
+  ];
+
+  function animateCountersAndBars() {
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 60;
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          counter.innerText = Math.floor(current);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+    skillBars.forEach(bar => {
+      if (bar.element) bar.element.style.width = bar.target + '%';
+    });
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCountersAndBars();
+      statsObserver.disconnect();
+    }
+  }, { threshold: 0.4 });
+  const slideStats = document.getElementById('slide3');
+  if (slideStats) statsObserver.observe(slideStats);
+
+  // PARTÍCULAS DINÁMICAS (efecto neón)
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2.5 + 0.8;
+      this.speedX = (Math.random() - 0.5) * 0.5;
+      this.speedY = (Math.random() - 0.5) * 0.3;
+      this.color = `rgba(0, 212, 255, ${Math.random() * 0.6})`;
+    }
+    update() { this.x += this.speedX; this.y += this.speedY; if (this.x < 0) this.x = canvas.width; if (this.x > canvas.width) this.x = 0; if (this.y < 0) this.y = canvas.height; if (this.y > canvas.height) this.y = 0; }
+    draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = this.color; ctx.fill(); }
+  }
+  function initParticles() { particles = []; for (let i = 0; i < 200; i++) particles.push(new Particle()); }
+  function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); }
+  window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+  resizeCanvas(); initParticles(); animateParticles();
+
+  // MÚSICA
+  const music = document.getElementById('bgMusic');
+  const musicBtnEl = document.getElementById('musicBtn');
+  let playing = false;
+  music.volume = 0.2;
+  musicBtnEl.addEventListener('click', () => {
+    if (playing) { music.pause(); musicBtnEl.style.opacity = '0.6'; } 
+    else { music.play().catch(e => console.log("interacción")); musicBtnEl.style.opacity = '1'; }
+    playing = !playing;
+  });
+
+  document.getElementById('exploreBtn')?.addEventListener('click', () => { document.getElementById('slide2').scrollIntoView({ behavior: 'smooth' }); });
+  document.getElementById('demoFeatureBtn')?.addEventListener('click', () => { alert("🚀 Demo interactiva: Explora las diapositivas con animaciones y efectos 3D. Bienvenido a CodeForge."); });
+
+  // Efecto cámara suave en scroll
+  const slides = document.querySelectorAll('.slide');
+  const slideObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.style.opacity = '1'; else entry.target.style.opacity = '0.85'; });
+  }, { threshold: 0.2 });
+  slides.forEach(s => slideObserver.observe(s));
+</script>
+</body>
+</html>
